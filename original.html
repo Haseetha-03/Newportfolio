@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Two-Tone Portfolio</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-lavender: #d6bceb; /* A lighter purple from the image */
+            --dark-purple: #4c1d95; /* A dark purple from the image */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--light-lavender);
+            color: var(--dark-purple);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: var(--light-lavender);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-purple);
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            color: var(--dark-purple);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+            background-color: var(--dark-purple);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+        }
+
+        .mobile-toggle {
+            display: block;
+            color: var(--dark-purple);
+            font-size: 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            display: none;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 16rem;
+            background-color: var(--white);
+            box-shadow: -4px 0 6px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            padding: 1.5rem;
+        }
+
+        .mobile-menu-open {
+            transform: translateX(0);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: var(--dark-purple);
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+        
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 0.5rem 0;
+            font-size: 1.125rem;
+        }
+
+        .section {
+            min-height: 80svh;
+            padding: 6rem 0;
+        }
+     
+        .section-about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 6rem;
+            background-color: var(--dark-purple);
+            color: var(--light-lavender);
+        }
+
+       .about-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            max-width: 48rem;
+        }
+
+        .profile-img {
+            width: 13rem;
+            height: 16rem;
+            border-radius: 50px;
+            border: 4px solid var(--light-lavender);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            animation: fadeInScale 1.5s ease-in-out;
+        }
+
+        .about-text {
+            animation: slideInFromLeft 1.5s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--light-lavender);
+            margin-bottom: 3rem;
+        }
+        
+        .section-projects, .section-experience {
+            background-color: var(--light-lavender);
+            text-align: center;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            display: block;
+            background-color: var(--dark-purple);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--light-lavender);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-certs {
+            background-color: var(--dark-purple);
+            text-align: center;
+        }
+
+        .section-contact {
+            background-color: var(--dark-purple);
+            text-align: center;
+            color: var(--light-lavender);
+        }
+
+        .section-certs .section-title {
+             color: var(--light-lavender);
+        }
+        
+        .section-contact .section-title {
+            color: var(--light-lavender);
+        }
+        
+        .section-experience .section-title {
+             color: var(--dark-purple);
+        }
+        
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-lavender);
+            color: var(--dark-purple);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            text-decoration: none;
+        }
+        
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-icon {
+            font-size: 4rem;
+            color: var(--dark-purple);
+            margin-bottom: 1rem;
+        }
+        
+        .cert-link {
+            color: var(--light-lavender);
+            text-decoration: none;
+        }
+
+        .experience-card {
+            background-color: var(--dark-purple);
+            color: var(--light-lavender);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            max-width: 64rem;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-card {
+            background-color: var(--light-lavender);
+            color: var(--dark-purple);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            max-width: 36rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            /* justify-content: center; */
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--dark-purple);
+        }
+        
+        .text-link {
+            text-decoration: none;
+            color: var(--dark-purple);
+        }
+        
+        .footer {
+            background-color: var(--dark-purple);
+            color: var(--light-lavender);
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--light-lavender);
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            .mobile-toggle {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .section-about {
+                padding-top: 0;
+            }
+
+            .about-content-wrapper {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInFromLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="container header-nav">
+            <a href="#" class="header-title">My Portfolio</a>
+            <div id="navbar-menu" class="nav-menu">
+                <a href="#about-me" class="nav-link">About Me</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#contact-me" class="nav-link">Contact Me</a>
+            </div>
+            <button id="navbar-toggle" class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile menu overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="close-menu" class="close-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div style="padding-top: 3rem; display: flex; flex-direction: column; gap: 1rem;">
+            <a href="#about-me" class="nav-link">About Me</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#certifications" class="nav-link">Certifications</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#contact-me" class="nav-link">Contact Me</a>
+        </div>
+    </div>
+    
+    <!-- About Me Section -->
+    <section id="about-me" class="section section-about">
+       <div class="container">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">About Me</h2>
+        <div class="about-content-wrapper container">
+            <img src="myyy.jpg" alt="Your Photo" class="profile-img">
+            <div class="about-text">
+                <h1 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem;">Hello! I'm Haseetha Ahaladhini Tummala</h1>
+                <p style="font-size: 1.125rem; line-height: 1.625;">I am an Information Technology undergraduate with a strong academic foundation and a keen interest in leveraging technology to solve real-world challenges. I am committed to continuous learning, professional growth, and contributing meaningfully to innovative and impactful initiatives in the technology sector.</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section section-projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <a href="https://github.com/your-username/project1" target="_blank" class="project-card">
+                    <img src="porttimg.jpeg" alt="Project 1" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Portfolio</h3>
+                        <p style="color: var(--light-lavender);">A clean and responsive personal portfolio website designed to showcase my skills, projects, certifications, and professional experience.</p>
+                    </div>
+                </a>
+                <a href="https://haseetha-03.github.io/flower-shop-project/" target="_blank" class="project-card">
+                    <img src="flowerimg.jpeg" alt="Project 2" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Flower Shop</h3>
+                        <p style="color: var(--light-lavender);">An elegant online flower shop built to offer customers a seamless shopping experience. It features attractive product displays, category filters.</p>
+                    </div>
+                </a>
+                <a href="https://rameshpunyamanthula.github.io/AgriAssist/" target="_blank" class="project-card">
+                    <img src="agrriimg.jpeg" alt="Project 3" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">AgriAssist</h3>
+                        <p style="color: var(--light-lavender);">AgriAssist is an all-in-one digital platform designed to empower farmers by connecting them directly with consumers.To improve productivity and profitability in agriculture.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section section-certs">
+        <div class="container">
+         <h2 class="section-title">Certifications</h2>
+            <div class="certs-grid">
+                <a href="https://drive.google.com/file/d/1e3taqQ8A2qe1X1derVDkJ6_Tuumlue0K/view?usp=drive_link" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">Java Certified Foundations Associate</h3>
+                    <p style="color:var(--dark-purple)"; text-align: center;">Issued by Oracle</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1e3taqQ8A2qe1X1derVDkJ6_Tuumlue0K/view?usp=drive_link" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">CPP</h3>
+                    <p style="color:var(--dark-purple)"; text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1NI24jWUAuH0Iutn2H6iXf6qXMZajeNy8/view?usp=sharing" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">Python</h3>
+                    <p style="color:var(--dark-purple)"; text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1ycf-lrERdDZgdYhXAw3-wzHxEg3PaXMq/view?usp=sharing" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">HTML</h3>
+                    <p style="color:var(--dark-purple)" text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1P8_T0LGxnTWbc29Wy9m2IbjbDFa_48WG/view?usp=sharing" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">CSS</h3>
+                    <p style="color:var(--dark-purple)" text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1vQA42XIgzTMfXzeSEmPTl-82mYgTc2Y8/view?usp=sharing" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">Java Script</h3>
+                    <p style="color:var(--dark-purple)" text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1aCWWIi53sCBE5cPAn9m3AAktEJyLsHvU/view?usp=sharing" target="_blank" class="cert-card">
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">Opearting System</h3>
+                    <p style="color:var(--dark-purple)"text-align: center;">Issued by Cisco</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1_zQlfuVQIUBTiKpB52a52KORrKFADdP9/view?usp=sharing" target="_blank" class="cert-card"> -->
+                    <i class="fas fa-award cert-icon"></i>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center;">Java</h3>
+                    <p style="color:var(--dark-purple)" text-align: center;">Issued by Oracle</p>
+                </a>
+            </div>
+        </div> 
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section section-experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-card">
+                <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Internship at Technical Hub Pvt Ltd</h3>
+                <p style="margin-bottom: 1rem;">[May 2025] - [June 2025]</p>
+                <ul style="list-style: disc; margin-left: 1.25rem; padding-left: 0; line-height: 1.5;">
+                    <li>Developed responsive and user-friendly interfaces using HTML, CSS, and JavaScript.</li>
+                    <li>Built interactive components and dynamic pages with Bootstrap </li>
+                    <li>Optimized page layouts and load times for better performance across devices.</li>
+                </ul>
+                <a href="https://rameshpunyamanthula.github.io/AgriAssist/" target="_blank" class="cert-link" style="margin-top: 1rem; display: inline-block;">View Project on GitHub <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Me Section -->
+    <section id="contact-me" class="section section-contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-card">
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <i class="fas fa-user contact-icon"></i>
+                        <span style="font-size: 1.125rem;"><strong>Name:</strong>Haseetha Ahaladhini Tummala</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <span style="font-size: 1.125rem;"><strong>Email:</strong> <a href="mailto:ahaladhinitummala@gmail.com" class="text-link">youremail@example.com</a></span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <span style="font-size: 1.125rem;"><strong>Phone:</strong>+91 6281967833</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fab fa-github contact-icon"></i>
+                        <span style="font-size: 1.125rem;"><strong>GitHub:</strong> <a href="https://github.com/Haseetha-03" target="_blank" class="text-link">github.com/your-username</a></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 [Your Name]. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for smooth scrolling and mobile menu -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // Adjust for fixed header height
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const navbarToggle = document.getElementById('navbar-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const closeMenu = document.getElementById('close-menu');
+
+        function openMenu() {
+            mobileMenu.classList.add('mobile-menu-open');
+            mobileMenuOverlay.style.display = 'block';
+        }
+
+        function closeMenuFn() {
+            mobileMenu.classList.remove('mobile-menu-open');
+            mobileMenuOverlay.style.display = 'none';
+        }
+
+        navbarToggle.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFn);
+        mobileMenuOverlay.addEventListener('click', closeMenuFn);
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', closeMenuFn);
+        });
+    </script>
+</body>
+</html>
